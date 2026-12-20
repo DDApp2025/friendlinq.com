@@ -33,6 +33,7 @@ import { ChooseTutorial, TutorialViewer } from './pages/Tutorials';
 // Call and LiveStream lazy-loaded below
 import FavoritesPage from './pages/Favorites';
 import PostDetail from './pages/PostDetail';
+import { DATING_ON } from './api/config';
 import LandingPage from './pages/LandingPage';
 // PublicSupport now served as static HTML from public/support/index.html
 // Contact, Privacy, Terms now served as static HTML from public/[route]/index.html
@@ -111,7 +112,8 @@ function App() {
           path="/register/user-type"
           element={
             <ProtectedRoute>
-              <ChooseUserType />
+              {/* This page offers Flirting/Dating; while Dating is turned off it goes to Home instead. */}
+              {DATING_ON ? <ChooseUserType /> : <Navigate to="/home" replace />}
             </ProtectedRoute>
           }
         />
@@ -144,7 +146,8 @@ function App() {
                   <Route path="/private-portfolio/:friendId" element={<PrivatePortfolio />} />
                   <Route path="/marketplace" element={<Marketplace />} />
                   <Route path="/marketplace/:itemId" element={<MarketplaceDetail />} />
-                  <Route path="/subscription" element={<Subscription />} />
+                  {/* The Subscription page is the Flirting/Dating plan; hidden while Dating is turned off. */}
+                  <Route path="/subscription" element={DATING_ON ? <Subscription /> : <Navigate to="/home" replace />} />
                   <Route path="/settings" element={<Settings />} />
                   <Route path="/support" element={<Support />} />
                   <Route path="/invite" element={<Invite />} />

@@ -17,6 +17,7 @@ import {
   MdSwapHoriz,
 } from 'react-icons/md';
 import { useModeSwitch } from '../ModeSwitch';
+import { DATING_ON } from '../../api/config';
 import HelpButton from '../HelpButton';
 import AskAriel from '../AskAriel';
 
@@ -95,7 +96,7 @@ const TopNav = ({ onMenuToggle }) => {
         <div style={styles.logoWrap} onClick={() => navigate('/home')}>
           <img src="/logo-icon.png" alt="Friendlinq logo — simple safe social network" style={styles.logoImg} />
           <span style={styles.logoText}>Friendlinq</span>
-          {mode.userType === 'dating' && (
+          {DATING_ON && mode.userType === 'dating' && (
             <span style={{ marginLeft: 8, fontSize: 12, fontWeight: 600, color: '#fff', background: 'rgba(255,255,255,0.18)', borderRadius: 10, padding: '2px 8px' }}>
               Dating mode
             </span>
@@ -224,7 +225,7 @@ const TopNav = ({ onMenuToggle }) => {
                     <Icon size={18} color="#1a6b3a" />
                     <span style={styles.dropdownLabel}>{item.path === '/profile' ? (mode.userType === 'dating' ? 'My Dating Profile' : 'My Public Profile') : item.label}</span>
                   </button>
-                  {idx === 0 && (
+                  {DATING_ON && idx === 0 && (
                     <button
                       onClick={() => {
                         setDropdownOpen(false);

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { nodeApi } from '../api/axios';
-import { GET_POST_DETAIL } from '../api/config';
+import { GET_POST_DETAIL, DATING_ON } from '../api/config';
 import { getComments, addComment } from '../actions/post_actions';
 import PostCard from '../components/posts/PostCard';
 import normalizeImg from '../utils/normalizeImg';
@@ -45,7 +45,12 @@ export default function PostDetail() {
         fd.append('postId', postId);
         const res = await nodeApi.post(GET_POST_DETAIL, fd);
         if (res.data?.statusCode === 200 && res.data?.data?.postDetails) {
-          setPost(res.data.data.postDetails);
+          // While Dating is turned off, a Dating post opened from an old link or notification is not shown.
+          if (!DATING_ON && String(res.data.data.postDetails.isdating || '0') === '1') {
+            setError('This post is not available.');
+          } else {
+            setPost(res.data.data.postDetails);
+          }
         } else {
           setError('Post not found');
         }

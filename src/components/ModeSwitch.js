@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUserType } from '../actions/auth_actions';
-import { BASE_URL } from '../api/config';
+import { BASE_URL, DATING_ON } from '../api/config';
 
 // One place to change between Social Mode and Dating Mode, used by the top menu and by Settings.
 // Same words and same steps as the app (homeSocial_screen.js confirmModeSwitch).
@@ -23,6 +23,9 @@ const TEXT = {
   },
 };
 
+// Makes sure the move back to Social Mode runs only once, even though several parts of the page use this switch.
+let returningToSocial = false;
+
 export function useModeSwitch() {
   const dispatch = useDispatch();
   const auth = useSelector((s) => s.authReducer);
@@ -34,6 +37,43 @@ export function useModeSwitch() {
   const t = userType === 'dating' ? TEXT.toSocial : TEXT.toDating;
 
   const requestSwitch = () => setOpen(true);
+
+  // Dating turned off (DATING_ON false in src/api/config.js, Robert, December 20, 2026): anyone still signed in to
+  // their Dating profile is moved back to their Social profile once, with the same server call the menu uses.
+  // If that fails, they are signed out so their next sign-in opens the Social profile.
+  const profileEmail = String((auth.getProfileData && auth.getProfileData.email) || '');
+  const onDatingProfile = userType === 'dating' || /@dating\.friendlinq\.com$/i.test(profileEmail);
+  useEffect(() => {
+    if (DATING_ON || !onDatingProfile || !auth.login_access_token || returningToSocial) return;
+    returningToSocial = true;
+    (async () => {
+      try {
+        const fd = new FormData();
+        fd.append('to', 'social');
+        const r = await fetch(BASE_URL + '/api/v1/user/switchProfile', { method: 'POST', headers: { authorization: auth.login_access_token }, body: fd });
+        const res = await r.json();
+        const c = res && res.statusCode === 200 && res.data && res.data.customerData;
+        if (c && c.accessToken) {
+          localStorage.setItem('accessUserToken', c.accessToken);
+          localStorage.setItem('usertype', 'normal');
+          dispatch({ type: 'LOGIN_SUCCESS', email: c.email, login_access_token: c.accessToken });
+          dispatch({ type: 'GET_PROFILE_SUCCESS', getProfile: c });
+          dispatch(setUserType('normal'));
+          window.location.href = '/home';
+          return;
+        }
+        throw new Error((res && res.message) || 'switch back failed');
+      } catch (err) {
+        console.error('return to Social Mode failed, signing out:', err);
+        localStorage.removeItem('accessUserToken');
+        localStorage.setItem('usertype', 'normal');
+        dispatch({ type: 'LOGIN_SUCCESS', email: '', login_access_token: '' });
+        dispatch({ type: 'GET_PROFILE_SUCCESS', getProfile: {} });
+        dispatch(setUserType('normal'));
+        window.location.href = '/login';
+      }
+    })();
+  }, [onDatingProfile, auth.login_access_token, dispatch]);
 
   // Social and Dating are two separate linked profiles (Robert, November 7, 2026). The server hands back
   // the other profile's sign-in; the page then reloads so everything shown belongs to that profile.

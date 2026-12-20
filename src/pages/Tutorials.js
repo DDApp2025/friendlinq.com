@@ -10,8 +10,9 @@ import {
   MdCall,
 } from 'react-icons/md';
 import { FaHeart } from 'react-icons/fa';
+import { DATING_ON } from '../api/config';
 
-const tutorialList = [
+const allTutorials = [
   {
     title: 'Home Feed Tutorial',
     iconTitle: 'Icon: House',
@@ -121,6 +122,9 @@ const tutorialList = [
     ],
   },
 ];
+
+// While Dating is turned off (DATING_ON false), the Dating tutorial is left out.
+const tutorialList = DATING_ON ? allTutorials : allTutorials.filter((t) => t.title !== 'Changing Profiles Tutorial');
 
 function ChooseTutorial() {
   const navigate = useNavigate();

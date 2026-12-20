@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import AskAriel from './AskAriel';
 import { useLocation } from 'react-router-dom';
+import { DATING_ON } from '../api/config';
 
 // Help button for every page (Robert, November 7, 2026: "put a help button on each screen").
 // Same help as the app (friendlinq-app legacy/components/helpButton.js), for the page you are on.
@@ -15,7 +16,9 @@ export const HELP = {
       "The tabs choose what you are looking at. Everyone's Posts shows posts from all members. My Friends' Posts shows only people you are friends with.",
       'My Posts opens your profile, where all your own posts are listed.',
       'To find someone, click "Search people" at the top.',
-      'Click your picture at the top right for your profile, Dating Mode, invitations, settings and log out.',
+      DATING_ON
+        ? 'Click your picture at the top right for your profile, Dating Mode, invitations, settings and log out.'
+        : 'Click your picture at the top right for your profile, invitations, settings and log out.',
     ],
   },
   datingHome: {
@@ -77,7 +80,7 @@ export const HELP = {
     items: ["This is another member's profile.", 'Use the buttons to add them as a friend or send a message.'],
   },
   comments: { title: 'Comments', items: ['Type your comment at the bottom and send it.', 'Click Reply under a comment to answer it.'] },
-  settings: { title: 'Settings', items: ['Change your password, email settings, Social Mode or Dating Mode, and other options here.', 'Log out is at the bottom.'] },
+  settings: { title: 'Settings', items: [DATING_ON ? 'Change your password, email settings, Social Mode or Dating Mode, and other options here.' : 'Change your password, email settings and other options here.', 'Log out is at the bottom.'] },
 };
 
 export function helpKeyForPath(path) {
@@ -96,7 +99,7 @@ export function helpKeyForPath(path) {
 
 export default function HelpButton({ screen, light = false }) {
   const location = useLocation();
-  const isDating = (typeof localStorage !== 'undefined' && localStorage.getItem('usertype') === 'dating');
+  const isDating = DATING_ON && (typeof localStorage !== 'undefined' && localStorage.getItem('usertype') === 'dating');
   const [open, setOpen] = useState(false);
   const [ariel, setAriel] = useState(false);
   const key = screen || helpKeyForPath(location.pathname);

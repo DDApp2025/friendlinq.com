@@ -149,3 +149,9 @@ export const UPLOAD_GROUP_PIC = '/Group/addProfileImageForGroup';
 
 // Flirting/Dating is free for now (Robert, November 7, 2026). Same switch as the app (legacy/Utils/constants.js).
 export const DATING_FREE = true;
+
+// Dating on or off (Robert, December 20, 2026: hide the whole Dating section, do not delete it).
+// false = Dating is hidden everywhere on the website: no "Switch to Dating Mode", no Dating screens, no Dating posts.
+// Anyone still in Dating Mode is moved back to Social Mode. Nothing on the server or in the database is deleted.
+// To turn Dating back on, change false to true and publish the website. Same switch in the app: legacy/Utils/constants.js.
+export const DATING_ON = false;

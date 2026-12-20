@@ -3,10 +3,12 @@
 // kept only while the panel is open.
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { DATING_ON } from '../api/config';
 
 const GREEN = '#1a6b3a';
-const GREETING =
-  "Hi, I'm Ariel, Friendlinq's helper. Ask me anything about using Friendlinq, like how to post a video, find a friend, or switch to Dating Mode.";
+const GREETING = DATING_ON
+  ? "Hi, I'm Ariel, Friendlinq's helper. Ask me anything about using Friendlinq, like how to post a video, find a friend, or switch to Dating Mode."
+  : "Hi, I'm Ariel, Friendlinq's helper. Ask me anything about using Friendlinq, like how to post a video or find a friend.";
 
 async function ask(token, messages) {
   try {

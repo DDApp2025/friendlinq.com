@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { nodeApi, dotnetApi } from '../api/axios';
 import { LogoutAttempt, updateUserType, setUserType } from '../actions/auth_actions';
-import { DATING_FREE } from '../api/config';
+import { DATING_FREE, DATING_ON } from '../api/config';
 import { useModeSwitch } from '../components/ModeSwitch';
 
 const CHANGE_AUTO_REFRESH_VALUE = '/api/v1/user/autoRefresh';
@@ -214,7 +214,8 @@ function Settings() {
         </div>
       </div>
 
-      {/* Social Mode / Dating Mode (same switch as the top menu and the app) */}
+      {/* Social Mode / Dating Mode (same switch as the top menu and the app). Hidden while DATING_ON is false. */}
+      {DATING_ON && (
       <div style={styles.section}>
         <button style={styles.menuRow} onClick={modeSwitch.requestSwitch}>
           <span style={styles.icon}>&#x21C4;</span>
@@ -226,6 +227,7 @@ function Settings() {
             : 'You are in Social mode: your feed shows friends and community posts.'}
         </p>
       </div>
+      )}
 
       {/* Wallpaper Selection */}
       <div style={styles.section}>

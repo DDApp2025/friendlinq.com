@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { nodeApi, dotnetApi } from '../api/axios';
-import { GET_ALL_USERS_POST, GET_PUBLIC_POST } from '../api/config';
+import { GET_ALL_USERS_POST, GET_PUBLIC_POST, DATING_ON } from '../api/config';
 import PostCard from '../components/posts/PostCard';
 import VideoTextEditor, { overlayToString } from '../components/posts/VideoTextEditor';
 import { AiOutlineCamera, AiOutlineVideoCamera, AiOutlineClose } from 'react-icons/ai';
@@ -354,11 +354,17 @@ export default function Home() {
   };
 
   // Dating Mode has its own home (Discover, Likes You, Matches), same as the app.
+  // While Dating is turned off (DATING_ON false), the Dating home is never shown. A member still in Dating Mode
+  // is moved back to Social Mode by ModeSwitch.js; this short message shows for the moment that takes.
   if (userType === 'dating') {
     return (
       <div style={styles.container}>
         <div style={styles.feed}>
-          <DatingHome token={token} myProfile={profile} />
+          {DATING_ON ? (
+            <DatingHome token={token} myProfile={profile} />
+          ) : (
+            <p style={{ textAlign: 'center', color: '#555', padding: 30 }}>One moment...</p>
+          )}
         </div>
       </div>
     );
