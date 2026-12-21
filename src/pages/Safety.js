@@ -69,6 +69,7 @@ export default function Safety() {
           <p style={styles.p}>
             Friendlinq is a community, and we take community standards seriously. We review reported content and behavior, and we take action against users who violate our guidelines. Our goal is to keep Friendlinq a welcoming, respectful space for everyone.
           </p>
+          <p style={styles.p}>To keep Friendlinq safe, Friendlinq may review any post, including Friends-only posts and Dating posts, and may remove posts that break our Terms.</p>
         </section>
 
         <section style={styles.section}>

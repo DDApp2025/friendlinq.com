@@ -126,6 +126,7 @@ export default function Terms() {
           <ul style={styles.list}>
             <li style={styles.li}><strong>Warning:</strong> For minor or first-time violations, we may issue a warning.</li>
             <li style={styles.li}><strong>Content removal:</strong> We may remove specific posts, photos, or other content that violates these terms.</li>
+            <li style={styles.li}>To keep Friendlinq safe, Friendlinq may review any post, including Friends-only posts and Dating posts, and may remove posts that break these Terms.</li>
             <li style={styles.li}><strong>Temporary suspension:</strong> For repeated or serious violations, we may temporarily suspend your account.</li>
             <li style={styles.li}><strong>Permanent termination:</strong> For severe violations — such as harassment, scams, illegal activity, or repeated abuse — we may permanently terminate your account.</li>
           </ul>

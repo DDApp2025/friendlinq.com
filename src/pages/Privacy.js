@@ -47,6 +47,7 @@ export default function Privacy() {
             <li style={styles.li}><strong>To provide the service:</strong> Displaying your profile, delivering your messages, showing your posts to friends, and connecting you with community groups</li>
             <li style={styles.li}><strong>To enable communication:</strong> Powering messaging, video calls, audio calls, and live streaming between you and other users</li>
             <li style={styles.li}><strong>To protect safety:</strong> Detecting spam, scams, and abusive behavior to keep the community safe</li>
+            <li style={styles.li}>To keep Friendlinq safe, Friendlinq may review any post, including Friends-only posts and Dating posts, and may remove posts that break our Terms.</li>
             <li style={styles.li}><strong>To improve Friendlinq:</strong> Understanding general usage patterns (not individual tracking) to make the platform better for everyone</li>
             <li style={styles.li}><strong>To process payments:</strong> If you subscribe to optional premium features, we use Stripe to handle payment processing securely (see Third-Party Services below)</li>
             <li style={styles.li}><strong>To communicate with you:</strong> Sending important account notifications, security alerts, or responding to your support requests</li>
