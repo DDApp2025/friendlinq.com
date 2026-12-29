@@ -610,7 +610,7 @@ export default function PostCard({ post, onUpdate, onDelete }) {
 
       {/* Post video */}
       {postVideo && !postOverlay && (
-        <AutoPlayVideo src={postVideo} style={styles.postImage} />
+        <AutoPlayVideo src={postVideo} style={styles.postVideo} />
       )}
       {postVideo && postOverlay && (
         <VideoWithOverlay src={postVideo} overlay={postOverlay} />
@@ -780,6 +780,11 @@ const styles = {
   },
   postImage: {
     width: '100%', maxHeight: 500, objectFit: 'cover', display: 'block',
+  },
+  // Robert, 2026-12-29: videos show whole, in their own shape (tall stays tall), never wider than the
+  // post and never taller than three quarters of the screen; centred, nothing cut off, no black bars.
+  postVideo: {
+    display: 'block', width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '75vh', margin: '0 auto',
   },
   overlayFrame: {
     position: 'relative', width: '100%', maxWidth: 340, aspectRatio: '9 / 16', margin: '0 auto', background: '#000', overflow: 'hidden',
